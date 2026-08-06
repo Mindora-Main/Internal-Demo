@@ -1,29 +1,34 @@
 import { patch } from "@web/core/utils/patch";
 import { registry } from "@web/core/registry";
 import { normalizePersianDigits } from "./utils";
+import { session } from "@web/session";
 
-const fieldRegistry = registry.category("fields");
-const DateField = fieldRegistry.get("date");
-const DateTimeField = fieldRegistry.get("datetime");
+async function patchDateFields() {
+    const fieldRegistry = registry.category("fields");
+    
+    let DateField, DateTimeField;
+    const checkWidgets = () => {
+        DateField = fieldRegistry.get("date", null);
+        DateTimeField = fieldRegistry.get("datetime", null);
+        return DateField && DateTimeField;
+    };
 
-function isJalaliEnabled(props) {
-    return true; 
+    if (!checkWidgets()) {
+        setTimeout(patchDateFields, 100);
+        return;
+    }
+
+    patch(DateField.prototype, {
+        parse(value) {
+            return super.parse(normalizePersianDigits(value));
+        }
+    });
+
+    patch(DateTimeField.prototype, {
+        parse(value) {
+            return super.parse(normalizePersianDigits(value));
+        }
+    });
 }
 
-patch(DateField.prototype, {
-    parse(value) {
-        return super.parse(normalizePersianDigits(value));
-    },
-    get formattedValue() {
-        return super.formattedValue;
-    },
-});
-
-patch(DateTimeField.prototype, {
-    parse(value) {
-        return super.parse(normalizePersianDigits(value));
-    },
-    get formattedValue() {
-        return super.formattedValue;
-    },
-});
+patchDateFields();
