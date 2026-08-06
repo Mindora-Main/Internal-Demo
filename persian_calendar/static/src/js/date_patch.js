@@ -1,12 +1,13 @@
-/** @odoo-module **/
-
 import { patch } from "@web/core/utils/patch";
-import { DateField } from "@web/views/fields/date/date_field";
-import { DateTimeField } from "@web/views/fields/datetime/datetime_field";
+import { registry } from "@web/core/registry";
 import { normalizePersianDigits } from "./utils";
 
+const fieldRegistry = registry.category("fields");
+const DateField = fieldRegistry.get("date");
+const DateTimeField = fieldRegistry.get("datetime");
+
 function isJalaliEnabled(props) {
-    return Boolean(props?.record?.context?.use_jalali_calendar || props?.record?.data?.use_jalali_calendar);
+    return true; 
 }
 
 patch(DateField.prototype, {
