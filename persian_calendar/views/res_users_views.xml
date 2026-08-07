@@ -1,14 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="view_users_form_simple_modif_persian_calendar" model="ir.ui.view">
-        <field name="name">res.users.preferences.form.persian.calendar</field>
+    <record id="view_users_form_inherit_persian_calendar" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.persian.calendar</field>
         <field name="model">res.users</field>
-        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
-                <group string="Calendar">
-                    <field name="use_jalali_calendar"/>
-                </group>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Localization">
+                    <group>
+                        <group string="Calendar">
+                            <field name="use_jalali_calendar"/>
+                        </group>
+                    </group>
+                </page>
             </xpath>
         </field>
     </record>
