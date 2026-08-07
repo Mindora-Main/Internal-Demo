@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="jalali_inject" inherit_id="web.layout" name="Jalali Inject">
+        <xpath expr="//head" position="inside">
+            <script type="text/javascript">
+                (function(){
+                    var a=false;
+                    <t t-set="p" t-value="request.env['ir.config_parameter'].sudo().get_param('persian_date_picker.use_jalali','false')"/>
+                    <t t-if="p=='true' or p=='True'">a=true;</t>
+                    <t t-if="request.env.user.lang and request.env.user.lang.startswith('fa')">a=true;</t>
+                    window.ODOO_LANG_IS_JALALI=a;
+                })();
+            </script>
+        </xpath>
+    </template>
+</odoo>

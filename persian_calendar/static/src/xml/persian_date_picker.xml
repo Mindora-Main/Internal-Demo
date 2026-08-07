@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="persian_date_picker.Popup">
+    <div class="o_pdp_popup" t-on-mousedown.stop="" t-on-click.stop="">
+        <div class="o_pdp_header">
+            <button class="o_pdp_nav" type="button" t-on-click="prev">&#8249;</button>
+            <div class="o_pdp_selects">
+                <select class="o_pdp_month_select" t-on-change="onM">
+                    <t t-foreach="months" t-as="m" t-key="m.i">
+                        <option t-att-value="m.i+1" t-att-selected="m.i+1===state.vm">
+                            <t t-esc="m.n"/>
+                        </option>
+                    </t>
+                </select>
+                <select class="o_pdp_year_select" t-ref="yearSelect" t-on-change="onY">
+                    <t t-foreach="years" t-as="yr" t-key="yr">
+                        <option t-att-value="yr" t-att-selected="yr===state.vy">
+                            <t t-esc="yr"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+            <button class="o_pdp_nav" type="button" t-on-click="next">&#8250;</button>
+        </div>
+        <div class="o_pdp_weekrow">
+            <t t-foreach="wdays" t-as="wd" t-key="wd_index">
+                <span class="o_pdp_wday"><t t-esc="wd"/></span>
+            </t>
+        </div>
+        <div class="o_pdp_daygrid">
+            <t t-foreach="days" t-as="day" t-key="day.k">
+                <span t-att-class="day.c" t-on-click="()=>day.d and this.pick(day.d)">
+                    <t t-if="day.d"><t t-esc="day.d"/></t>
+                </span>
+            </t>
+        </div>
+        <t t-if="props.type==='datetime'">
+            <div class="o_pdp_timerow">
+                <input class="o_pdp_ti" type="number" min="0" max="23"
+                       t-att-value="state.h" t-on-change="(e)=>this.setTime(e,'h')" placeholder="HH"/>
+                <span class="o_pdp_tsep">:</span>
+                <input class="o_pdp_ti" type="number" min="0" max="59"
+                       t-att-value="state.mi" t-on-change="(e)=>this.setTime(e,'mi')" placeholder="MM"/>
+                <span class="o_pdp_tsep">:</span>
+                <input class="o_pdp_ti" type="number" min="0" max="59"
+                       t-att-value="state.s" t-on-change="(e)=>this.setTime(e,'s')" placeholder="SS"/>
+            </div>
+        </t>
+        <div class="o_pdp_footer">
+            <button class="o_pdp_btn o_pdp_today" type="button" t-on-click="goToday">امروز</button>
+            <button class="o_pdp_btn o_pdp_clear" type="button" t-on-click="()=>props.onClear()">پاک کردن</button>
+        </div>
+    </div>
+</t>
+
+<t t-name="persian_date_picker.DateField">
+    <div class="o_pdp_wrapper" t-ref="root">
+        <div class="o_pdp_inputgroup">
+            <input type="text" class="o_input o_pdp_input"
+                   t-att-value="display" readonly="readonly"
+                   placeholder="YYYY/MM/DD" t-on-click="toggle" autocomplete="off"/>
+            <t t-if="!isReadonly">
+                <button class="o_pdp_calbtn" type="button" t-on-click="toggle">
+                    <i class="fa fa-calendar"/>
+                </button>
+            </t>
+        </div>
+        <t t-if="st.open">
+            <PersianDatePickerPopup jalali="jalali" type="'date'"
+                onSelect.bind="onSelect" onClear.bind="onClear"/>
+        </t>
+    </div>
+</t>
+
+<t t-name="persian_date_picker.DatetimeField">
+    <div class="o_pdp_wrapper" t-ref="root">
+        <div class="o_pdp_inputgroup">
+            <input type="text" class="o_input o_pdp_input"
+                   t-att-value="display" readonly="readonly"
+                   placeholder="YYYY/MM/DD HH:MM:SS" t-on-click="toggle" autocomplete="off"/>
+            <t t-if="!isReadonly">
+                <button class="o_pdp_calbtn" type="button" t-on-click="toggle">
+                    <i class="fa fa-calendar"/>
+                </button>
+            </t>
+        </div>
+        <t t-if="st.open">
+            <PersianDatePickerPopup jalali="jalali" type="'datetime'"
+                onSelect.bind="onSelect" onClear.bind="onClear"/>
+        </t>
+    </div>
+</t>
+
+</templates>

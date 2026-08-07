@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_jalali" model="ir.ui.view">
+        <field name="name">res.config.settings.view.jalali</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <form position="inside">
+                <app string="تقویم جلالی" name="persian_date_picker">
+                    <block title="تقویم جلالی (شمسی)">
+                        <setting string="فعال‌سازی تقویم جلالی"
+                                 help="همه فیلدهای تاریخ به تقویم شمسی تبدیل می‌شوند.">
+                            <field name="use_jalali_calendar"/>
+                        </setting>
+                    </block>
+                </app>
+            </form>
+        </field>
+    </record>
+</odoo>
