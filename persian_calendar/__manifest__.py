@@ -5,8 +5,8 @@
     "depends": ["base", "web"],
     "data": ["views/res_users_views.xml"],
     "assets": {
-        "web.assets_backend": [
-            "persian_calendar/static/lib/jalaali-js/jalaali.js",
+            "web.assets_backend": [
+            "persian_calendar/static/lib/jalaali.js",
             "persian_calendar/static/src/js/utils.js",
             "persian_calendar/static/src/js/date_patch.js",
             "persian_calendar/static/src/scss/persian_calendar.scss",
